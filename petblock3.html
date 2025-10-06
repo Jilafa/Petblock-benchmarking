@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PetBlock — Casas modulares y ecológicas para mascotas</title>
+  <style>
+    /* ====== PALETA ====== */
+    :root{
+      --mint:#9FE6C9;
+      --mint-dark:#7fd3ad;
+      --beige:#F5EBD8;
+      --accent:#2D6B4F;
+      --muted:#7a7a7a;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.7);
+      --radius:14px;
+      --shadow: 0 6px 20px rgba(34,34,34,0.08);
+      --glass-shadow: 0 8px 30px rgba(34,34,34,0.06);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* ====== RESET ====== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background: linear-gradient(180deg, var(--beige) 0%, #fff 100%);
+      color:#123;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:60px;
+    }
+
+    /* ====== LAYOUT ====== */
+    .container{max-width:1100px;margin:28px auto;padding:18px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--mint) 0%, var(--mint-dark) 100%);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:var(--shadow);
+      color:var(--accent);font-weight:700;font-size:18px;
+    }
+    h1.site-title{font-size:20px}
+    nav a{color:var(--accent);text-decoration:none;margin-left:14px;font-weight:600}
+    nav a:hover{text-decoration:underline}
+
+    /* ====== HERO ====== */
+    .hero{
+      margin-top:20px;
+      display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7));
+      border-radius:var(--radius);padding:28px;box-shadow:var(--glass-shadow);
+      backdrop-filter: blur(6px);
+    }
+    .hero-title{font-size:28px;color:var(--accent);margin-bottom:8px}
+    .hero-sub{color:var(--muted);margin-bottom:18px}
+    .cta{
+      display:inline-block;padding:12px 18px;border-radius:10px;background:var(--accent);
+      color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(45,107,79,0.15)
+    }
+
+    /* ====== CONFIGURADOR ====== */
+    .configurator{
+      background:var(--card);border-radius:16px;padding:18px;box-shadow:var(--shadow);
+    }
+    .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-weight:600;margin-bottom:6px;color:var(--accent)}
+    select,input[type="radio"]{width:100%;padding:10px;border-radius:10px;border:1px solid #e6e6e6}
+    .option-row{display:flex;gap:8px;align-items:center}
+    .price-card{
+      border-radius:12px;padding:12px;background:linear-gradient(90deg,var(--mint)50%, #fff 100%);
+      display:flex;flex-direction:column;gap:6px;align-items:flex-start;
+    }
+    .price-amount{font-size:26px;font-weight:800;color:var(--accent)}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* SVG preview */
+    .preview{
+      display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;padding:18px;
+    }
+    .svg-wrap{width:100%;max-width:360px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+      padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    .small-note{font-size:12px;color:var(--muted)}
+
+    /* ====== SECCIONES ====== */
+    section{margin-top:26px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+    .about p{color:#222;margin-top:8px}
+    .product-img{width:100%;height:160px;background:linear-gradient(135deg,#f2f6f3,#eef6f0);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+    /* ====== TESTIMONIOS y CONTACTO ====== */
+    .testimonial{display:flex;gap:12px;align-items:flex-start}
+    .avatar{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--mint), #fff);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #eaeaea;margin-top:8px}
+    button.primary{background:var(--accent);color:white;padding:12px 16px;border-radius:10px;border:none;font-weight:700}
+
+    footer{margin-top:36px;padding:18px;text-align:center;color:var(--muted)}
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; margin-bottom:8px}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .logo{width:48px;height:48px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">PB</div>
+        <div>
+          <div class="site-title">PetBlock</div>
+          <div class="muted" style="font-size:13px">Casas modulares y ecológicas para mascotas</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#config">Configurar</a>
+        <a href="#about">Sobre nosotros</a>
+        <a href="#productos">Productos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-card">
+        <div class="hero-title">Tu mascota merece un hogar que crezca con ella</div>
+        <div class="hero-sub">Casas armables, sostenibles y 100% no tóxicas. Diseña, expande y personaliza en minutos.</div>
+        <a class="cta" href="#config">Empieza a personalizar tu casa</a>
+
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <div style="background:var(--beige);padding:8px;border-radius:10px">Envío local</div>
+          <div style="background:var(--mint);padding:8px;border-radius:10px">Material compostable</div>
+          <div style="background:#fff;padding:8px;border-radius:10px;border:1px solid #eee">AR disponible (beta)</div>
+        </div>
+      </div>
+
+      <!-- CONFIGURADOR -->
+      <aside class="configurator" id="config" aria-labelledby="config-title">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:800;color:var(--accent);font-size:16px" id="config-title">Configurador rápido</div>
+            <div class="muted" style="font-size:13px">Personaliza tamaño, material y estilo — el precio se actualiza al instante.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="grid-two">
+          <div>
+            <label for="animal">Tipo de mascota</label>
+            <select id="animal" aria-label="Tipo de mascota">
+              <option value="perro">Perro</option>
+              <option value="gato">Gato</option>
+              <option value="hamster">Hámster</option>
+              <option value="ave">Ave</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="size">Tamaño</label>
+            <select id="size" aria-label="Tamaño">
+              <option value="small">Pequeño</option>
+              <option value="medium" selected>Mediano</option>
+              <option value="large">Grande</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="material">Material</label>
+            <select id="material" aria-label="Material">
+              <option value="eco">Económico (biodegradable básico)</option>
+              <option value="standard" selected>Estándar (bioplástico compostable)</option>
+              <option value="premium">Premium ecológico (madera bambú + bioplástico)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="palette">Estilo / color</label>
+            <select id="palette" aria-label="Paleta">
+              <option value="mint" selected>Verde menta (predeterminado)</option>
+              <option value="beige">Beige natural</option>
+              <option value="terracotta">Terracota suave</option>
+              <option value="custom">Color personalizado</option>
+            </select>
+            <input id="customColor" type="color" value="#9FE6C9" style="margin-top:8px;display:none" />
+          </div>
+
+          <div style="grid-column:1 / -1;display:flex;gap:12px;align-items:center;margin-top:6px">
+            <div class="price-card" style="flex:1">
+              <div class="muted">Precio estimado</div>
+              <div class="price-amount" id="price">$ 0.00</div>
+              <div class="small-note muted">El precio final puede variar según accesorios, envío y promociones.</div>
+            </div>
+
+            <div style="width:260px">
+              <button class="primary" id="btnAdd" style="width:100%">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="preview" style="margin-top:12px">
+          <div class="svg-wrap" id="svgWrap" aria-hidden="true">
+            <!-- SVG simple de casa modular -->
+            <svg id="petSvg" viewBox="0 0 320 240" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <!-- shadow -->
+              <ellipse cx="160" cy="220" rx="80" ry="8" fill="rgba(0,0,0,0.06)"/>
+              <!-- base blocks -->
+              <rect id="block1" x="34" y="110" width="120" height="80" rx="10" ry="10" fill="#9FE6C9"/>
+              <rect id="block2" x="166" y="110" width="120" height="80" rx="10" ry="10" fill="#F5EBD8"/>
+              <!-- roof -->
+              <path id="roof" d="M20 110 L160 30 L300 110 Z" fill="#2D6B4F"/>
+              <!-- door -->
+              <rect id="door" x="136" y="150" width="48" height="40" rx="8" ry="8" fill="#fff" stroke="#e6e6e6"/>
+              <!-- window -->
+              <rect id="window" x="60" y="130" width="28" height="22" rx="4" ry="4" fill="#fff" stroke="#e6e6e6"/>
+              <!-- paw icon -->
+              <g id="paw" transform="translate(240,35) scale(0.7)">
+                <circle cx="24" cy="24" r="6" fill="#fff"/>
+                <circle cx="8" cy="8" r="6" fill="#fff"/>
+                <circle cx="40" cy="8" r="6" fill="#fff"/>
+                <circle cx="40" cy="40" r="6" fill="#fff"/>
+                <rect x="18" y="18" width="12" height="18" rx="6" fill="#fff"/>
+              </g>
+            </svg>
+          </div>
+          <div class="small-note">Vista previa rápida — cambia tamaño, material y color para ver la actualización.</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SOBRE NOSOTROS -->
+    <section id="about" class="about">
+      <div class="card">
+        <h3 style="color:var(--accent)">Sobre PetBlock</h3>
+        <p>
+          PetBlock nació con la misión de ofrecer a las mascotas un hogar cómodo y adaptable, mientras cuidamos del planeta.
+          Creemos en el diseño modular, inspirado en la filosofía del "hazlo tú mismo" que permite armar, desarmar y expandir
+          la casa según las necesidades del animal. Todos nuestros bloques están diseñados usando materiales 100% biodegradables
+          y seguros para las mascotas.
+        </p>
+        <p style="margin-top:8px" class="muted">
+          Nuestro enfoque combina diseño, sostenibilidad e innovación digital: ofrecemos configurador 3D y opciones de realidad
+          aumentada (AR) para que puedas ver tu diseño en escala real antes de comprar.
+        </p>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos">
+      <h3 style="color:var(--accent)">Productos destacados</h3>
+      <div class="cards" style="margin-top:12px">
+        <div class="card">
+          <div class="product-img">Kit inicio — Mediano</div>
+          <div style="margin-top:8px;font-weight:700">Casa Modular — Mediana</div>
+          <div class="muted" style="margin-top:6px">Perfecta para gatos y perros pequeños. Expandible con módulos.</div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="primary" style="flex:1">Personaliza</button>
+            <button style="border-radius:8px;padding:8px;border:1px solid #eee;background:#fff">Ver</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="product-img">Kit Premium — Large</div>
+          <div style="margin-top:8px;font-weight:700">Casa Premium — Grande</div>
+          <div class="muted" style="margin-top:6px">Acabados en bambú, aislamiento extra y paneles de ventilación.</div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="primary" style="flex:1">Personaliza</button>
+            <button style="border-radius:8px;padding:8px;border:1px solid #eee;background:#fff">Ver</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="product-img">Módulos y accesorios</div>
+          <div style="margin-top:8px;font-weight:700">Extensiones y accesorios</div>
+          <div class="muted" style="margin-top:6px">Puertas, ventanas, plataformas y accesorios de cama.</div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="primary" style="flex:1">Personaliza</button>
+            <button style="border-radius:8px;padding:8px;border:1px solid #eee;background:#fff">Ver</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section style="margin-top:22px">
+      <h3 style="color:var(--accent)">Testimonios</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+        <div class="card testimonial">
+          <div class="avatar">MJ</div>
+          <div>
+            <div style="font-weight:700">María J.</div>
+            <div class="muted" style="font-size:13px">Mi gato se adaptó al instante. Me encantó poder cambiar color y tamaño.</div>
+          </div>
+        </div>
+
+        <div class="card testimonial">
+          <div class="avatar">CR</div>
+          <div>
+            <div style="font-weight:700">Carlos R.</div>
+            <div class="muted" style="font-size:13px">La opción premium es resistente y se ve hermosa en la sala.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" style="margin-top:22px">
+      <h3 style="color:var(--accent)">Contacto</h3>
+      <div class="card" style="margin-top:12px;display:grid;grid-template-columns:1fr 320px;gap:12px">
+        <div>
+          <form id="contactForm" onsubmit="event.preventDefault(); alert('Mensaje enviado (simulado).');">
+            <label>Nombre</label>
+            <input required placeholder="Tu nombre" />
+            <label style="margin-top:8px">Correo</label>
+            <input type="email" required placeholder="correo@ejemplo.com" />
+            <label style="margin-top:8px">Mensaje</label>
+            <textarea rows="5" placeholder="Cuéntanos sobre tu mascota y lo que necesitas"></textarea>
+            <div style="margin-top:10px">
+              <button class="primary" type="submit">Enviar mensaje</button>
+            </div>
+          </form>
+        </div>
+        <div style="padding:12px">
+          <div style="font-weight:700;color:var(--accent)">Soporte</div>
+          <div class="muted" style="margin-top:6px">hola@petblock.example</div>
+          <div class="muted" style="margin-top:12px">Síguenos: @petblock</div>
+          <div style="margin-top:14px" class="muted">Nota: Si tu app soporta AR, podemos integrar el enlace para abrir la vista AR desde la página del producto.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © PetBlock — Diseño modular y materiales sostenibles.
+    </footer>
+  </div>
+
+  <script>
+    // ====== LÓGICA DEL CONFIGURADOR ======
+    const priceEl = document.getElementById('price');
+    const animalEl = document.getElementById('animal');
+    const sizeEl = document.getElementById('size');
+    const materialEl = document.getElementById('material');
+    const paletteEl = document.getElementById('palette');
+    const customColorEl = document.getElementById('customColor');
+    const svg = document.getElementById('petSvg');
+
+    // precios base por tamaño (USD, ejemplo)
+    const baseBySize = { small: 30, medium: 55, large: 95 };
+
+    // multiplicadores por material
+    const materialMult = { eco: 0.9, standard: 1.0, premium: 1.45 };
+
+    // multiplicador por tipo de animal (por ejemplo para ajustes de medidas)
+    const animalMult = { perro: 1.0, gato: 0.95, hamster: 0.6, ave: 0.5 };
+
+    function formatPrice(v){
+      return '$ ' + v.toFixed(2);
+    }
+
+    function calculatePrice(){
+      const size = sizeEl.value;
+      const material = materialEl.value;
+      const animal = animalEl.value;
+
+      let price = baseBySize[size] * materialMult[material] * animalMult[animal];
+
+      // Ejemplo: añade 12% por accesorios (mock)
+      const accessories = 0.12;
+      price = price * (1 + accessories);
+
+      priceEl.textContent = formatPrice(price);
+    }
+
+    // Actualizar colores SVG según paleta
+    function updateSvgColors(){
+      const palette = paletteEl.value;
+      let c1 = '#9FE6C9'; // mint
+      let c2 = '#F5EBD8'; // beige
+      let roof = '#2D6B4F';
+      if(palette === 'beige'){ c1 = '#dfe9dd'; roof = '#8a6f4a'; c2 = '#F5EBD8'}
+      if(palette === 'terracotta'){ c1 = '#f1d6c3'; roof = '#b86b4a'; c2 = '#fdeee2'}
+      if(palette === 'custom'){ c1 = customColorEl.value; roof = shadeColor(c1, -35); c2 = shadeColor(c1, 50); }
+
+      // aplicar a bloques
+      const block1 = document.getElementById('block1');
+      const block2 = document.getElementById('block2');
+      const roofEl = document.getElementById('roof');
+      block1.setAttribute('fill', c1);
+      block2.setAttribute('fill', c2);
+      roofEl.setAttribute('fill', roof);
+    }
+
+    // utility: oscurecer/aclarecer color hex
+    function shadeColor(hex, percent) {
+      // hex -> int
+      const f = hex.startsWith('#') ? hex.slice(1) : hex;
+      const R = parseInt(f.substring(0,2),16);
+      const G = parseInt(f.substring(2,4),16);
+      const B = parseInt(f.substring(4,6),16);
+      const t = percent < 0 ? 0 : 255;
+      const p = Math.abs(percent) / 100;
+      const newR = Math.round((t - R) * p) + R;
+      const newG = Math.round((t - G) * p) + G;
+      const newB = Math.round((t - B) * p) + B;
+      return '#' + ((1 << 24) + (newR << 16) + (newG << 8) + newB).toString(16).slice(1);
+    }
+
+    // mostrar selector color si es 'custom'
+    paletteEl.addEventListener('change', ()=>{
+      if(paletteEl.value === 'custom') customColorEl.style.display = 'block';
+      else customColorEl.style.display = 'none';
+      updateSvgColors();
+    });
+    customColorEl.addEventListener('input', updateSvgColors);
+
+    // recalcular precio cuando cambien las opciones
+    [animalEl, sizeEl, materialEl].forEach(el => el.addEventListener('change', calculatePrice));
+    // inicializar
+    calculatePrice();
+    updateSvgColors();
+
+    // Botón agregar al carrito (simulado)
+    document.getElementById('btnAdd').addEventListener('click', ()=>{
+      const summary = {
+        animal: animalEl.value,
+        size: sizeEl.value,
+        material: materialEl.value,
+        price: priceEl.textContent
+      };
+      // Si tu app tiene API, aquí podrías llamar fetch('/api/cart', {body:JSON.stringify(summary)})
+      alert('Agregado al carrito (simulado):\\n' + JSON.stringify(summary, null, 2));
+    });
+
+    // ====== NOTAS PARA INTEGRACIÓN / MEJORAS ======
+    /**
+     * - Si tu constructor web soporta importar HTML/JS, pega este archivo tal cual.
+     * - Para usar imágenes reales:
+     *     Reemplaza .product-img backgrounds por <img src="ruta"> dentro del HTML.
+     * - Para guardar pedidos: reemplaza el alert de "Agregar al carrito" por una llamada fetch() a tu endpoint.
+     * - Para integrar AR:
+     *     Si usas modelos 3D (glTF) y ARKit/ARCore via WebXR o <model-viewer>, añade el componente y un botón "Ver en AR".
+     * - Para mejorar la vista 3D: conecta el configurador con un renderer (three.js) y actualiza materiales en tiempo real.
+     */
+
+  </script>
+</body>
+</html>
